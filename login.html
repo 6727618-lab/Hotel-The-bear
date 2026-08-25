@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Iniciar Sesión | Hotel The Bear</title>
+
+<link rel="stylesheet" href="estilos.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+<div class="container">
+
+<a href="index.html" class="logo">
+HOTEL <span>THE BEAR</span>
+</a>
+
+
+<nav>
+
+<ul>
+
+<li>
+<a href="index.html">
+Inicio
+</a>
+</li>
+
+
+<li>
+<a href="habitaciones.html">
+Habitaciones
+</a>
+</li>
+
+
+<li>
+<a href="reservas.html">
+Reservas
+</a>
+</li>
+
+
+<li>
+<a href="contacto.html">
+Contacto
+</a>
+</li>
+
+
+<li>
+<a href="login.html" class="active">
+Login
+</a>
+</li>
+
+
+</ul>
+
+</nav>
+
+
+</div>
+
+</header>
+
+
+
+
+<!-- LOGIN -->
+
+<main>
+
+
+<section class="login-premium">
+
+
+<div class="login-card">
+
+
+<div class="login-logo">
+
+<i class="fa-solid fa-hotel"></i>
+
+</div>
+
+
+
+<h1>
+Bienvenido
+</h1>
+
+
+<p>
+Ingresa a tu cuenta de Hotel The Bear
+</p>
+
+
+
+
+<!-- FORMULARIO -->
+
+<form onsubmit="iniciarSesion(event)">
+
+
+
+<div class="input-box">
+
+<i class="fa-solid fa-envelope"></i>
+
+
+<input 
+type="email"
+placeholder="Correo electrónico"
+required>
+
+</div>
+
+
+
+
+
+<div class="input-box">
+
+
+<i class="fa-solid fa-lock"></i>
+
+
+<input 
+type="password"
+placeholder="Contraseña"
+required>
+
+
+</div>
+
+
+
+
+
+<div class="login-options">
+
+
+<label>
+
+<input type="checkbox">
+
+Recordarme
+
+</label>
+
+
+
+<a href="#">
+¿Olvidaste tu contraseña?
+</a>
+
+
+</div>
+
+
+
+
+
+<button type="submit" class="btn-login">
+
+
+<i class="fa-solid fa-right-to-bracket"></i>
+
+Iniciar sesión
+
+
+</button>
+
+
+
+</form>
+
+
+
+
+
+<div class="crear-cuenta">
+
+
+<p>
+¿No tienes una cuenta?
+</p>
+
+
+<a href="#">
+Crear cuenta
+</a>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+
+
+
+<footer>
+
+<div class="copyright">
+
+© 2026 Hotel The Bear - Todos los derechos reservados
+
+</div>
+
+</footer>
+
+
+
+
+
+<!-- SCRIPT DE REDIRECCIÓN -->
+
+
+<script>
+
+function iniciarSesion(event){
+
+    event.preventDefault();
+
+    alert("Inicio de sesión exitoso");
+
+    window.location.href = "index.html";
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>

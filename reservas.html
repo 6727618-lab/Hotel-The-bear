@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reservas | Hotel The Bear</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+
+        /* ================================
+           CONFIRMACIÓN DE RESERVA
+        ================================= */
+
+        .confirmacion {
+            display: none;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 45px;
+            background: white;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+            border: 1px solid #e7e1d5;
+        }
+
+        .confirmacion-icono {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #d4af37;
+
+            color: #111;
+
+            font-size: 45px;
+            font-weight: bold;
+        }
+
+        .confirmacion h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .confirmacion-subtitulo {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .resumen-reserva {
+            text-align: left;
+            background: #f7f4ed;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .resumen-reserva h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 18px;
+            color: #a77f12;
+        }
+
+        .dato-reserva {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2dccf;
+        }
+
+        .dato-reserva:last-child {
+            border-bottom: none;
+        }
+
+        .dato-reserva strong {
+            color: #333;
+        }
+
+        .dato-reserva span {
+            text-align: right;
+            color: #666;
+        }
+
+        .reserva-exito {
+            color: #2e7d32;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .btn-nueva {
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+
+            .confirmacion {
+                padding: 30px 20px;
+            }
+
+            .confirmacion h2 {
+                font-size: 28px;
+            }
+
+            .dato-reserva {
+                flex-direction: column;
+                gap: 3px;
+            }
+
+            .dato-reserva span {
+                text-align: left;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+
+    <div class="container">
+
+        <a href="index.html" class="logo">
+            HOTEL <span>THE BEAR</span>
+        </a>
+
+        <nav>
+
+            <ul>
+
+                <li>
+                    <a href="index.html">
+                        Inicio
+                    </a>
+                </li>
+
+                <li>
+                    <a href="habitaciones.html">
+                        Habitaciones
+                    </a>
+                </li>
+
+                <li>
+                    <a href="reservas.html" class="active">
+                        Reservas
+                    </a>
+                </li>
+
+                <li>
+                    <a href="contacto.html">
+                        Contacto
+                    </a>
+                </li>
+
+                <li>
+                    <a href="login.html">
+                        Iniciar sesión
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     TITULO
+========================================= -->
+
+<section class="pagina-titulo">
+
+    <div class="eyebrow">
+        HOTEL THE BEAR
+    </div>
+
+    <h1>
+        Reservaciones
+    </h1>
+
+    <p>
+        Reserva tu habitación y disfruta de una experiencia inolvidable.
+    </p>
+
+</section>
+
+
+
+<!-- =========================================
+     RESERVA
+========================================= -->
+
+<main>
+
+<section class="formulario-seccion">
+
+<div class="container">
+
+
+<!-- =========================================
+     FORMULARIO
+========================================= -->
+
+<div class="formulario" id="formularioReserva">
+
+    <div class="eyebrow">
+        RESERVACIÓN
+    </div>
+
+    <h1>
+        Haz tu reserva
+    </h1>
+
+    <p class="texto-centro">
+        Completa los datos para realizar tu reserva.
+    </p>
+
+
+    <form id="reservaForm">
+
+
+        <!-- NOMBRE -->
+
+        <div class="form-grid">
+
+            <div>
+
+                <label for="nombre">
+                    Nombre
+                </label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    placeholder="Tu nombre"
+                    required
+                >
+
+            </div>
+
+
+            <div>
+
+                <label for="apellido">
+                    Apellido
+                </label>
+
+                <input
+                    type="text"
+                    id="apellido"
+                    placeholder="Tu apellido"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CORREO -->
+
+        <label for="correo">
+            Correo electrónico
+        </label>
+
+        <input
+            type="email"
+            id="correo"
+            placeholder="tucorreo@ejemplo.com"
+            required
+        >
+
+
+
+        <!-- TELEFONO -->
+
+        <label for="telefono">
+            Teléfono
+        </label>
+
+        <input
+            type="tel"
+            id="telefono"
+            placeholder="+503 0000-0000"
+            required
+        >
+
+
+
+        <!-- HABITACION -->
+
+        <label for="habitacion">
+            Tipo de habitación
+        </label>
+
+        <select id="habitacion" required>
+
+            <option value="">
+                Selecciona una habitación
+            </option>
+
+            <option value="Habitación Estándar - $70 por noche">
+                Habitación Estándar - $70 por noche
+            </option>
+
+            <option value="Habitación Deluxe - $100 por noche">
+                Habitación Deluxe - $100 por noche
+            </option>
+
+            <option value="Suite The Bear - $150 por noche">
+                Suite The Bear - $150 por noche
+            </option>
+
+        </select>
+
+
+
+        <!-- FECHAS -->
+
+        <div class="form-grid">
+
+            <div>
+
+                <label for="entrada">
+                    Fecha de entrada
+                </label>
+
+                <input
+                    type="date"
+                    id="entrada"
+                    required
+                >
+
+            </div>
+
+
+            <div>
+
+                <label for="salida">
+                    Fecha de salida
+                </label>
+
+                <input
+                    type="date"
+                    id="salida"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- HUESPEDES -->
+
+        <div class="form-grid">
+
+            <div>
+
+                <label for="adultos">
+                    Adultos
+                </label>
+
+                <select id="adultos" required>
+
+                    <option value="1">
+                        1 adulto
+                    </option>
+
+                    <option value="2">
+                        2 adultos
+                    </option>
+
+                    <option value="3">
+                        3 adultos
+                    </option>
+
+                    <option value="4">
+                        4 adultos
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div>
+
+                <label for="ninos">
+                    Niños
+                </label>
+
+                <select id="ninos">
+
+                    <option value="0">
+                        0 niños
+                    </option>
+
+                    <option value="1">
+                        1 niño
+                    </option>
+
+                    <option value="2">
+                        2 niños
+                    </option>
+
+                    <option value="3">
+                        3 niños
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SOLICITUD -->
+
+        <label for="solicitud">
+            Solicitud especial
+        </label>
+
+        <textarea
+            id="solicitud"
+            rows="5"
+            placeholder="¿Tienes alguna solicitud especial?"
+        ></textarea>
+
+
+
+        <!-- TERMINOS -->
+
+       <div class="terminos">
+
+    <input
+        type="checkbox"
+        id="terminos"
+        required
+    >
+
+    <label for="terminos">
+        Acepto los términos y condiciones.
+    </label>
+
+</div>
+
+
+
+        <!-- BOTON -->
+
+        <button
+            type="submit"
+            class="btn"
+        >
+            ✓ Confirmar reserva
+        </button>
+
+
+    </form>
+
+</div>
+
+
+
+<!-- =========================================
+     CONFIRMACIÓN
+========================================= -->
+
+<div class="confirmacion" id="confirmacionReserva">
+
+
+    <div class="confirmacion-icono">
+        ✓
+    </div>
+
+
+    <h2>
+        ¡Reserva confirmada!
+    </h2>
+
+
+    <p class="confirmacion-subtitulo">
+
+        Tu reserva en <strong>Hotel The Bear</strong>
+        ha sido realizada correctamente.
+
+    </p>
+
+
+    <p class="reserva-exito">
+
+        ✓ ¡Tu habitación ha quedado reservada!
+
+    </p>
+
+
+
+    <!-- RESUMEN -->
+
+    <div class="resumen-reserva">
+
+        <h3>
+            Resumen de tu reserva
+        </h3>
+
+
+        <div class="dato-reserva">
+
+            <strong>
+                Cliente:
+            </strong>
+
+            <span id="confirmNombre"></span>
+
+        </div>
+
+
+        <div class="dato-reserva">
+
+            <strong>
+                Correo:
+            </strong>
+
+            <span id="confirmCorreo"></span>
+
+        </div>
+
+
+        <div class="dato-reserva">
+
+            <strong>
+                Teléfono:
+            </strong>
+
+            <span id="confirmTelefono"></span>
+
+        </div>
+
+
+        <div class="dato-reserva">
+
+            <strong>
+                Habitación:
+            </strong>
+
+            <span id="confirmHabitacion"></span>
+
+        </div>
+
+
+        <div class="dato-reserva">
+
+            <strong>
+                Entrada:
+            </strong>
+
+            <span id="confirmEntrada"></span>
+
+        </div>
+
+
+        <div class="dato-reserva">
+
+            <strong>
+                Salida:
+            </strong>
+
+            <span id="confirmSalida"></span>
+
+        </div>
+
+
+        <div class="dato-reserva">
+
+            <strong>
+                Adultos:
+            </strong>
+
+            <span id="confirmAdultos"></span>
+
+        </div>
+
+
+        <div class="dato-reserva">
+
+            <strong>
+                Niños:
+            </strong>
+
+            <span id="confirmNinos"></span>
+
+        </div>
+
+
+    </div>
+
+
+    <p>
+        Gracias por elegir Hotel The Bear.
+    </p>
+
+
+    <!-- BOTÓN PARA HACER OTRA RESERVA -->
+
+    <button
+        class="btn btn-nueva"
+        onclick="nuevaReserva()"
+    >
+        Hacer otra reserva
+    </button>
+
+
+</div>
+
+
+</div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="container footer-contenido">
+
+        <div>
+
+            <h3>
+                HOTEL THE BEAR
+            </h3>
+
+            <p>
+                Lujo, comodidad y una experiencia inolvidable.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Enlaces
+            </h3>
+
+            <a href="index.html">
+                Inicio
+            </a>
+
+            <a href="habitaciones.html">
+                Habitaciones
+            </a>
+
+            <a href="reservas.html">
+                Reservas
+            </a>
+
+            <a href="contacto.html">
+                Contacto
+            </a>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Contacto
+            </h3>
+
+            <p>
+                📍 San Salvador, El Salvador
+            </p>
+
+            <p>
+                📞 +503 2222-2222
+            </p>
+
+            <p>
+                ✉️ info@hotelthebear.com
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 Hotel The Bear.
+        Todos los derechos reservados.
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+const formulario =
+    document.getElementById("reservaForm");
+
+const formularioReserva =
+    document.getElementById("formularioReserva");
+
+const confirmacion =
+    document.getElementById("confirmacionReserva");
+
+
+formulario.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    /* OBTENER INFORMACIÓN */
+
+    const nombre =
+        document.getElementById("nombre").value;
+
+    const apellido =
+        document.getElementById("apellido").value;
+
+    const correo =
+        document.getElementById("correo").value;
+
+    const telefono =
+        document.getElementById("telefono").value;
+
+    const habitacion =
+        document.getElementById("habitacion").value;
+
+    const entrada =
+        document.getElementById("entrada").value;
+
+    const salida =
+        document.getElementById("salida").value;
+
+    const adultos =
+        document.getElementById("adultos").value;
+
+    const ninos =
+        document.getElementById("ninos").value;
+
+
+    /* COLOCAR DATOS EN LA CONFIRMACIÓN */
+
+    document.getElementById("confirmNombre").textContent =
+        nombre + " " + apellido;
+
+    document.getElementById("confirmCorreo").textContent =
+        correo;
+
+    document.getElementById("confirmTelefono").textContent =
+        telefono;
+
+    document.getElementById("confirmHabitacion").textContent =
+        habitacion;
+
+    document.getElementById("confirmEntrada").textContent =
+        entrada;
+
+    document.getElementById("confirmSalida").textContent =
+        salida;
+
+    document.getElementById("confirmAdultos").textContent =
+        adultos;
+
+    document.getElementById("confirmNinos").textContent =
+        ninos;
+
+
+    /* OCULTAR FORMULARIO */
+
+    formularioReserva.style.display = "none";
+
+
+    /* MOSTRAR CONFIRMACIÓN */
+
+    confirmacion.style.display = "block";
+
+
+    /* SUBIR AL INICIO DE LA CONFIRMACIÓN */
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* =========================================
+   HACER OTRA RESERVA
+========================================= */
+
+function nuevaReserva() {
+
+    confirmacion.style.display = "none";
+
+    formularioReserva.style.display = "block";
+
+    formulario.reset();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>
